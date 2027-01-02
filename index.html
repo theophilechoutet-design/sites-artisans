@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choutet Web — Sites vitrines clé en main pour artisans en 48 h</title>
+<meta name="description" content="Création de sites vitrines rapides et professionnels pour artisans du bâtiment par Théophile Choutet. 290 € tout compris, 0 € d'acompte, aucune publication sans votre accord.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f4c5c'/%3E%3Cpath d='M9 22V12l7-5 7 5v10' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand: #0f4c5c;
+  --brand-dark: #0a333e;
+  --brand-soft: #e9f2f4;
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --surface-alt: #f3f1ec;
+  --ink: #14181f;
+  --ink-soft: #2e3440;
+  --muted: #525866;
+  --line: #e5e2da;
+  --shadow-sm: 0 2px 6px rgba(20, 24, 31, 0.04);
+  --shadow-md: 0 18px 44px rgba(20, 24, 31, 0.08), 0 4px 12px rgba(20, 24, 31, 0.04);
+  --radius: 14px;
+  --radius-lg: 20px;
+  --font-head: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --maxw: 1140px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 84px; }
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.62;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 1.5rem; }
+
+header.nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(250, 250, 248, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.logo-wrap { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; }
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--brand);
+  color: #fff;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: grid;
+  place-items: center;
+}
+.logo {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.025em;
+}
+.logo span { color: var(--brand); }
+.nav-links { display: flex; gap: 1.5rem; list-style: none; }
+.nav-links a { text-decoration: none; font-size: 0.92rem; font-weight: 500; color: var(--ink-soft); }
+.nav-links a:hover { color: var(--brand); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.94rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 10px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+.btn-primary { background: var(--brand); color: #fff; box-shadow: 0 4px 14px rgba(15, 76, 92, 0.18); }
+.btn-primary:hover { background: var(--brand-dark); transform: translateY(-2px); }
+.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line); box-shadow: var(--shadow-sm); }
+.btn-secondary:hover { border-color: #cbc6ba; transform: translateY(-2px); }
+.btn-sm { padding: 0.6rem 1.05rem; font-size: 0.88rem; }
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand);
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.hero {
+  padding: 5rem 0 4.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.hero-inner { max-width: 790px; }
+.hero h1 {
+  font-family: var(--font-head);
+  font-size: clamp(2.25rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.032em;
+  margin-bottom: 1.35rem;
+}
+.hero p { font-size: 1.12rem; color: var(--muted); max-width: 58ch; margin-bottom: 2.1rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 3rem; }
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+.metric-val {
+  font-family: var(--font-head);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.metric-lbl { font-size: 0.88rem; color: var(--muted); }
+
+section.band { padding: 5rem 0; }
+section.band-alt { background: var(--surface-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.section-head { max-width: 660px; margin-bottom: 2.6rem; }
+.section-head h2 {
+  font-family: var(--font-head);
+  font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.14;
+  margin-bottom: 0.6rem;
+}
+.section-head p { color: var(--muted); font-size: 1.02rem; }
+
+/* 3 étapes */
+.steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.step-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 1.9rem;
+  box-shadow: var(--shadow-sm);
+}
+.step-num {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--brand);
+  background: var(--brand-soft);
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.2rem;
+}
+.step-card h3 { font-family: var(--font-head); font-size: 1.12rem; font-weight: 700; margin-bottom: 0.45rem; }
+.step-card p { font-size: 0.94rem; color: var(--muted); }
+
+/* Exemples */
+.examples-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.example-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.example-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.example-img { aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-alt); }
+.example-img img { width: 100%; height: 100%; object-fit: cover; }
+.example-body { padding: 1.45rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+.example-meta { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand); }
+.example-body h3 { font-family: var(--font-head); font-size: 1.12rem; font-weight: 700; }
+.example-body p { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.75rem; flex: 1; }
+
+/* Tarifs */
+.pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; align-items: stretch; }
+.price-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 2.1rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+.price-card.featured {
+  border-color: var(--brand);
+  box-shadow: var(--shadow-md);
+}
+.price-tag {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand);
+  margin-bottom: 0.5rem;
+}
+.price-card h3 { font-family: var(--font-head); font-size: 1.2rem; font-weight: 800; margin-bottom: 0.75rem; }
+.price-amount {
+  font-family: var(--font-head);
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.price-amount small { font-size: 0.92rem; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-left: 0.18em; }
+.price-sub { font-size: 0.85rem; color: var(--muted); margin: 0.35rem 0 1.4rem; }
+.price-features { list-style: none; display: grid; gap: 0.6rem; margin-bottom: 1.75rem; flex: 1; }
+.price-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+.price-features svg { color: var(--brand); flex-shrink: 0; margin-top: 3px; }
+.tva-note { margin-top: 1.4rem; font-size: 0.84rem; color: var(--muted); }
+
+/* Présentation personnelle */
+.about-band {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.75rem;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+  margin-top: 2.5rem;
+}
+.about-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  background: var(--brand);
+  color: #fff;
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.about-band h3 { font-family: var(--font-head); font-size: 1.18rem; font-weight: 800; margin-bottom: 0.35rem; }
+.about-band p { font-size: 0.95rem; color: var(--muted); }
+
+/* Commande / Contact */
+.order-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+.order-card h2 {
+  font-family: var(--font-head);
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.75rem;
+}
+.order-card p { color: var(--muted); margin-bottom: 1.35rem; }
+.order-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.order-summary {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: grid;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+}
+.order-summary strong { color: var(--ink); }
+
+footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  padding: 2rem 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.footer-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .steps-grid, .examples-grid, .pricing-grid, .order-card, .hero-metrics, .about-band { grid-template-columns: 1fr; }
+  .hero { padding: 3.5rem 0 3.2rem; }
+  .order-card { padding: 1.6rem; }
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo-wrap" href="#top" id="agency-logo">
+      <span class="logo-mark" aria-hidden="true">CW</span>
+      <span class="logo">Choutet Web<span>.</span></span>
+    </a>
+    <nav aria-label="Navigation">
+      <ul class="nav-links">
+        <li><a href="#methode">Comment ça marche</a></li>
+        <li><a href="#exemples">Exemples</a></li>
+        <li><a href="#tarifs">Tarifs</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm" id="agency-nav-cta" href="#commander">Valider ma maquette</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="eyebrow">Sites vitrines pour artisans du bâtiment · Théophile Choutet</span>
+      <h1>Votre site d'artisan clé en main en 48 h, sans acompte</h1>
+      <p>Pensé pour les plombiers, chauffagistes, électriciens, menuisiers, couvreurs et maçons : je conçois d'abord votre aperçu privé gratuitement. Rien n'est publié sur Google sans votre accord, et vous ne réglez les 290 € qu'après validation.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" id="agency-hero-cta" href="#commander">Mettre mon site en ligne</a>
+        <a class="btn btn-secondary" id="agency-examples-cta" href="#exemples">Voir 3 exemples réalisés</a>
+      </div>
+      <div class="hero-metrics">
+        <div>
+          <div class="metric-val">290 €</div>
+          <div class="metric-lbl">Paiement unique, sans abonnement obligatoire</div>
+        </div>
+        <div>
+          <div class="metric-val">0 €</div>
+          <div class="metric-lbl">D'acompte avant accord et validation finale</div>
+        </div>
+        <div>
+          <div class="metric-val">48 h</div>
+          <div class="metric-lbl">Délai de personnalisation et mise en ligne</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="methode" class="band">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Méthode simple</span>
+        <h2>Zéro jargon technique, accord écrit avant publication</h2>
+        <p>Vous restez concentré sur vos chantiers. Je m'occupe de la rédaction, du design mobile, de la mise en ligne et des réglages Google.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-num">01</div>
+          <h3>Vous consultez votre aperçu privé</h3>
+          <p>Vous découvrez immédiatement à quoi ressemble votre futur site sur téléphone et ordinateur, avec vos coordonnées officielles et vos qualifications RGE. Invisible sur Google à ce stade.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">02</div>
+          <h3>On ajuste ensemble vos infos &amp; tarifs</h3>
+          <p>En 24 à 48 h, j'intègre vos photos de chantiers, horaires précis, éventuelle grille de tarifs/forfaits, nom de domaine et formulaire relié à votre boîte e-mail.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">03</div>
+          <h3>Accord, mise en ligne, puis paiement</h3>
+          <p>Uniquement après votre « Bon pour accord » écrit, le site est publié. Vous ne réglez les 290 € qu'une fois le résultat final en ligne et validé.</p>
+        </article>
+      </div>
+      <div class="about-band">
+        <div class="about-avatar" aria-hidden="true">TC</div>
+        <div>
+          <h3>Votre interlocuteur unique : Théophile Choutet</h3>
+          <p>Micro-entreprise déclarée en France. Vous échangez directement avec moi par e-mail, téléphone ou SMS — sans plateforme intermédiaire ni abonnement forcé. Chaque aperçu privé est retiré immédiatement sur simple demande.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="exemples" class="band band-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Démonstrations fictives</span>
+        <h2>Exemples de sites vitrines</h2>
+        <p>Trois modèles conçus pour des entreprises artisanales types afin d'illustrer la qualité de lecture sur mobile, la clarté des devis et la mise en valeur des certifications.</p>
+      </div>
+      <div class="examples-grid">
+        <article class="example-card">
+          <div class="example-img"><img src="assets/chauffage.webp" alt="Exemple site Chauffagiste" width="1600" height="900"></div>
+          <div class="example-body">
+            <span class="example-meta">Chauffagiste · Tours</span>
+            <h3>Atelier Moreau Plomberie</h3>
+            <p>Plombier-chauffagiste type : dépannage, salles de bain, mise en avant des certificats pompe à chaleur.</p>
+            <a class="btn btn-secondary btn-sm" id="ex-atelier-moreau-plomberie" href="exemples/atelier-moreau-plomberie/">Ouvrir la démo &rarr;</a>
+          </div>
+        </article>
+        <article class="example-card">
+          <div class="example-img"><img src="assets/electricien.webp" alt="Exemple site Électricien" width="1600" height="900"></div>
+          <div class="example-body">
+            <span class="example-meta">Électricien · Angers</span>
+            <h3>Élec &amp; Solaire Val de Loire</h3>
+            <p>Électricien type : mise en conformité, ventilation, énergie solaire et prise de devis claire.</p>
+            <a class="btn btn-secondary btn-sm" id="ex-elec-solaire-val-de-loire" href="exemples/elec-solaire-val-de-loire/">Ouvrir la démo &rarr;</a>
+          </div>
+        </article>
+        <article class="example-card">
+          <div class="example-img"><img src="assets/toiture.webp" alt="Exemple site Couvreur charpentier" width="1600" height="900"></div>
+          <div class="example-body">
+            <span class="example-meta">Couvreur charpentier · Poitiers</span>
+            <h3>Toitures &amp; Isolation du Bocage</h3>
+            <p>Couvreur-charpentier type : rénovation de toiture, zinguerie, isolation et carte locale intégrée.</p>
+            <a class="btn btn-secondary btn-sm" id="ex-toitures-isolation-bocage" href="exemples/toitures-isolation-bocage/">Ouvrir la démo &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tarifs" class="band">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Tarifs transparents</span>
+        <h2>Une offre claire, sans frais cachés</h2>
+        <p>Trois formules simples selon votre point de départ, toutes sans engagement de durée.</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="price-card featured">
+          <span class="price-tag">Offre principale</span>
+          <h3>Site Vitrine Clé en Main</h3>
+          <div class="price-amount">290 € <small>/ une fois</small></div>
+          <p class="price-sub">0 € d'acompte · paiement après mise en ligne</p>
+          <ul class="price-features">
+            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Design moderne adapté mobile &amp; ordinateur</span></li>
+            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Prestations, zone d'intervention et carte Google</span></li>
+            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Certificats RGE vérifiables &amp; mentions légales</span></li>
+            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Grille de tarifs/forfaits ajoutée si vous le souhaitez</span></li>
+            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Formulaire de devis relié à votre e-mail</span></li>
+          </ul>
+          <a class="btn btn-primary" href="#commander" id="price-main-cta">Choisir cette offre</a>
+        </article>
+
+        <article class="price-card">
+          <span class="price-tag">Option facultative</span>
+          <h3>Option Sérénité</h3>
+          <div class="price-amount">15 € <small>/ mois</small></div>
+          <p class="price-sub">Sans engagement · arrêtable à tout moment</p>
+          <ul class="price-features">
+            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Nom de domaine personnalisé en .fr inclus</span></li>
+            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Mises à jour illimitées par simple SMS ou e-mail</span></li>
+            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Ajout de nouvelles photos de chantiers &amp; tarifs</span></li>
+            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Surveillance continue du formulaire et du site</span></li>
+          </ul>
+          <a class="btn btn-secondary" href="#commander" id="price-opt-cta">Ajouter en option</a>
+        </article>
+
+        <article class="price-card">
+          <span class="price-tag">Option démarrage</span>
+          <h3>Fiche Google Business</h3>
+          <div class="price-amount">49 € <small>/ une fois</small></div>
+          <p class="price-sub">Seule ou en complément du site vitrine</p>
+          <ul class="price-features">
+            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Création ou remise à niveau complète de votre fiche</span></li>
+            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Catégories métier, horaires et zone optimisés</span></li>
+            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Rédaction claire de vos services locaux</span></li>
+            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Lien direct pour récolter vos avis clients</span></li>
+          </ul>
+          <a class="btn btn-secondary" href="#commander" id="price-gbp-cta">Démarrer petit</a>
+        </article>
+      </div>
+      <p class="tva-note">TVA non applicable, article 293 B du CGI. Le paiement n'intervient qu'après accord écrit et validation de la livraison. Hors option Sérénité, un nom de domaine .fr reste facturé à prix coûtant (~10 à 15 €/an directement au nom de votre entreprise).</p>
+    </div>
+  </section>
+
+  <section id="commander" class="band band-alt">
+    <div class="container">
+      <div class="order-card">
+        <div>
+          <span class="eyebrow">Validation &amp; mise en ligne</span>
+          <h2 id="order-heading">Parlons de votre site</h2>
+          <p id="order-desc">Contactez directement Théophile Choutet par e-mail, téléphone ou SMS pour ajuster votre maquette (photos, horaires, tarifs éventuels) avant toute mise en ligne officielle.</p>
+          <div class="order-actions" id="order-actions">
+            <a class="btn btn-primary" id="order-mail-btn" href="mailto:theophile.choutet@gmail.com">Écrire à Théophile</a>
+            <a class="btn btn-secondary" id="order-call-btn" href="tel:0744705645">Appeler · 07 44 70 56 45</a>
+            <a class="btn btn-secondary" id="order-sms-btn" href="sms:0744705645?body=Bonjour%20Th%C3%A9ophile%2C%20je%20souhaite%20%C3%A9changer%20au%20sujet%20d%27un%20site%20vitrine%20pour%20mon%20entreprise.">Envoyer un SMS</a>
+          </div>
+        </div>
+        <div class="order-summary" id="order-summary">
+          <div><strong>Formule :</strong> Site vitrine clé en main (290 € en une fois)</div>
+          <div><strong>Acompte :</strong> 0 € (paiement après mise en ligne)</div>
+          <div><strong>Accord :</strong> Devis « Bon pour accord » avant publication</div>
+          <div><strong>À transmettre :</strong> vos horaires, 2 à 6 photos si vous en avez, et vos tarifs éventuels.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>© 2027 Choutet Web · Théophile Choutet · Conception de sites vitrines pour artisans en France</span>
+    <span>theophile.choutet@gmail.com · 07 44 70 56 45</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var params = new URLSearchParams(window.location.search);
+  var ent = params.get('entreprise');
+  var ville = params.get('ville');
+  if (!ent) return;
+  var h = document.getElementById('order-heading');
+  var d = document.getElementById('order-desc');
+  var label = ville ? ent + ' (' + ville + ')' : ent;
+  if (h) h.textContent = 'Valider la maquette de ' + label;
+  if (d) d.textContent = 'Vous souhaitez mettre en ligne le site de ' + label + ' ou demander une modification (photos, couleurs, tarifs) ? Écrivez ou appelez Théophile Choutet : rien n\'est publié sans votre accord et aucun acompte n\'est demandé.';
+  var mailBtn = document.getElementById('order-mail-btn');
+  if (mailBtn && mailBtn.href && mailBtn.href.indexOf('mailto:') === 0) {
+    var base = mailBtn.href.split('?')[0];
+    var subj = encodeURIComponent('Accord personnalisation site — ' + label);
+    var body = encodeURIComponent('Bonjour Théophile,\n\nJ\'ai consulté l\'aperçu privé pour ' + label + '.\n\nVoici mes retours ou ajustements souhaités (horaires, photos, tarifs éventuels) :\n- \n\nMerci !');
+    mailBtn.href = base + '?subject=' + subj + '&body=' + body;
+  }
+})();
+</script>
+</body>
+</html>
